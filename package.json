@@ -1,0 +1,312 @@
+{
+  "name": "zovo-hl7-viewer",
+  "displayName": "HL7 v2 Message Viewer",
+  "description": "Open HL7 v2 healthcare message files (.hl7) in VS Code: MSH, PID, OBR and OBX segments decoded locally with zero PHI upload.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1B1F2A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/hl7-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/hl7-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/hl7-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "hl7",
+    "hl7 v2",
+    "healthcare",
+    "fhir",
+    "hipaa"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-hl7.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-hl7.viewer",
+        "displayName": "HL7 v2 Message Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.{hl7,HL7}"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoHl7.openWith",
+        "title": "Open in HL7 v2 Message Viewer",
+        "category": "HL7 Viewer",
+        "icon": "$(table)"
+      },
+      {
+        "command": "zovoHl7.openSample",
+        "title": "Open the Sample HL7 File",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.openWalkthrough",
+        "title": "Get Started",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.supportDeveloper",
+        "title": "Support the developer",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.deidentifyPhi",
+        "title": "De-identify PHI fields with preview and export (Pro, 1 free try)",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.validateBatch",
+        "title": "Validate HL7 v2 segments and required fields (Pro, 1 free try)",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.exportFhirJson",
+        "title": "Export HL7 messages to JSON and FHIR summary (Pro, 1 free try)",
+        "category": "HL7 Viewer"
+      },
+      {
+        "command": "zovoHl7.zovoPro.deidentifyPhi",
+        "title": "Zovo Pro: De-identify PHI fields with preview and export"
+      },
+      {
+        "command": "zovoHl7.zovoPro.validateBatch",
+        "title": "Zovo Pro: Validate HL7 v2 segments and required fields"
+      },
+      {
+        "command": "zovoHl7.zovoPro.exportFhirJson",
+        "title": "Zovo Pro: Export HL7 messages to JSON and FHIR summary"
+      },
+      {
+        "command": "zovoHl7.zovoTitle.deidentifyPhi",
+        "title": "Zovo Pro: De-identify PHI fields with preview and export"
+      },
+      {
+        "command": "zovoHl7.zovoTitle.validateBatch",
+        "title": "Zovo Pro: Validate HL7 v2 segments and required fields"
+      },
+      {
+        "command": "zovoHl7.zovoTitle.exportFhirJson",
+        "title": "Zovo Pro: Export HL7 messages to JSON and FHIR summary"
+      },
+      {
+        "command": "zovoHl7.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoHl7.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoHl7.zovoTitle.deidentifyPhi",
+          "when": "activeCustomEditorId == 'zovo-hl7.viewer' && config.zovoHl7.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoHl7.zovoTitle.validateBatch",
+          "when": "activeCustomEditorId == 'zovo-hl7.viewer' && config.zovoHl7.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoHl7.zovoTitle.exportFhirJson",
+          "when": "activeCustomEditorId == 'zovo-hl7.viewer' && config.zovoHl7.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoHl7.openWith",
+          "when": "resourceFilename =~ /\\.hl7$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoHl7.zovoPro.deidentifyPhi",
+          "when": "resourceFilename =~ /\\.hl7$/i && !explorerResourceIsFolder && config.zovoHl7.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoHl7.zovoPro.validateBatch",
+          "when": "resourceFilename =~ /\\.hl7$/i && !explorerResourceIsFolder && config.zovoHl7.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoHl7.zovoPro.exportFhirJson",
+          "when": "resourceFilename =~ /\\.hl7$/i && !explorerResourceIsFolder && config.zovoHl7.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoHl7.deidentifyPhi",
+          "when": "config.zovoHl7.showProTools"
+        },
+        {
+          "command": "zovoHl7.validateBatch",
+          "when": "config.zovoHl7.showProTools"
+        },
+        {
+          "command": "zovoHl7.exportFhirJson",
+          "when": "config.zovoHl7.showProTools"
+        },
+        {
+          "command": "zovoHl7.zovoPro.deidentifyPhi",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.zovoPro.validateBatch",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.zovoPro.exportFhirJson",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.zovoTitle.deidentifyPhi",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.zovoTitle.validateBatch",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.zovoTitle.exportFhirJson",
+          "when": "false"
+        },
+        {
+          "command": "zovoHl7.openWith",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HL7 v2 Message Viewer",
+      "properties": {
+        "zovoHl7.maxFileMB": {
+          "type": "number",
+          "default": 50,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Files up to this size open in the HL7 viewer."
+        },
+        "zovoHl7.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Rows shown on one page of the segment table."
+        },
+        "zovoHl7.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (PHI de-identification, batch validation and JSON/FHIR export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoHl7.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a Marketplace rating after 3 HL7 files open without an error on 2 different days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoHl7.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.hl7.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoHl7.start",
+        "title": "Get started with the HL7 v2 Message Viewer",
+        "description": "Read HL7 v2 healthcare messages, MSH, PID, OBR and OBX segments and PHI field markers in VS Code, locally.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an HL7 file",
+            "description": "Click any .hl7 file in the Explorer to view decoded segments, fields, components and PHI indicators offline.\n[Open the sample HL7 file](command:zovoHl7.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An HL7 v2 file open in the viewer with segment tree, decoded fields and PHI markers."
+            },
+            "completionEvents": [
+              "onCommand:zovoHl7.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
